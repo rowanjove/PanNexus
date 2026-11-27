@@ -32,7 +32,7 @@ Traditional web scraping aggregators usually suffer from critical design flaws:
 - **Polluted Dead Links**: Query results are often contaminated with promotional spam, invalid shares, and dead torrents without health verification.
 
 **PanNexus resolves these issues with a decoupled two-tier architecture: "Local Index First, Federated Streaming Supplement":**
-1. **Local-First D1 Index (Sub-80ms P50)**: Search requests query Cloudflare D1 distributed SQLite database using native FTS5 full-text indexing, delivering instant responses under heavy traffic;
+1. **Edge D1 FTS5 Index (Sub-80ms P50)**: Search requests query Cloudflare D1 distributed SQLite database using native FTS5 full-text indexing, delivering instant responses under heavy traffic;
 2. **On-Demand Live Deep Search**: When fresh external items are needed, users can trigger deep search. PanNexus broadcasts requests across active adapters via Server-Sent Events (SSE), and **asynchronously ingests verified records back into D1**;
 3. **Background Cron & Dead-Letter Queue (DLQ)**: An isolated Cloudflare Worker periodically harvests public feeds (Nyaa, DMHY, Telegram public channels, Torznab, AList). Jobs failing 3 times are sequestered into `failed_jobs` for dead-letter retry operations.
 
