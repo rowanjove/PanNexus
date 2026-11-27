@@ -32,7 +32,7 @@
 - **虚假与死链无过滤**：搜索结果充斥引流假链接、失效网盘与死种，缺乏做种健康度和可用性评分。
 
 **PanNexus 采用「本地索引优先，联邦实时补充」的双层解耦架构：**
-1. **毫秒级本地命中 (Local-First D1 Index)**：搜索请求默认直接查询 Cloudflare D1 边缘数据库，基于 SQLite FTS5 全文索引，P50 响应时间 < 80ms，无惧高并发与上游封禁；
+1. **毫秒级边缘索引命中 (Cloudflare D1 FTS5)**：搜索请求默认直接查询 Cloudflare D1 边缘数据库，基于 SQLite FTS5 全文索引，P50 响应时间 < 80ms，无惧高并发与上游封禁；
 2. **按需联邦深度检索 (Live Deep Search)**：用户需要最新鲜资源时，可一键开启深度检索，系统通过 Server-Sent Events (SSE) 并发调度活跃数据源流式推送，并**异步写回 D1 数据库**，实现索引自动增长；
 3. **后台调度与死信队列 (Cron + Queue Consumer)**：独立 Cloudflare Worker 定期抓取真实协议源，失败 3 次自动沉淀至死信队列（`failed_jobs`），保障任务可追溯、可重试。
 
