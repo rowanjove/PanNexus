@@ -106,8 +106,8 @@ Traditional web scraping aggregators usually suffer from critical design flaws:
 ### 1. Clone and Install Dependencies
 
 ```bash
-git clone https://github.com/your-username/pannexus.git
-cd pannexus
+git clone https://github.com/rowanjove/PanNexus.git
+cd PanNexus
 pnpm install
 ```
 

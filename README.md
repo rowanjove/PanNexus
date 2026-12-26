@@ -105,8 +105,8 @@
 ### 1. 克隆代码与安装依赖
 
 ```bash
-git clone https://github.com/your-username/pannexus.git
-cd pannexus
+git clone https://github.com/rowanjove/PanNexus.git
+cd PanNexus
 pnpm install
 ```
 
